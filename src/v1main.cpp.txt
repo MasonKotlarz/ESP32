@@ -1,0 +1,64 @@
+#include <BleKeyboard.h>
+#include <Arduino.h>
+
+BleKeyboard bleKeyboard("JBL Pulse", "MyCompany", 100);
+
+void setup() {
+  Serial.begin(115200);
+  Serial.println("Starting BLE Keyboard...");
+  bleKeyboard.begin();
+} 
+
+void typeSlow(String text, int delayMs = 20) {
+  for (int i = 0; i < text.length(); i++) {
+    bleKeyboard.write(text[i]);
+    delay(delayMs); 
+  }
+
+}
+
+void loop() {
+
+  while(!bleKeyboard.isConnected()) {
+    delay(500);
+    Serial.print("Attempting Connection...\n");
+  }
+  Serial.println("Connected!");
+
+  delay(5000);
+  bleKeyboard.write(KEY_ESC);
+  delay(50);
+  bleKeyboard.write(KEY_LEFT_GUI);
+  delay(50);
+  typeSlow("chrome");
+  delay(500);
+  bleKeyboard.write(KEY_RETURN);
+  delay(500);
+  bleKeyboard.write(KEY_RETURN);
+  delay(3050);
+  Serial.println("rick rolling now...");
+  typeSlow("https://www.youtube.com/watch?v=xMHJGd3wwZk");
+  delay(250);
+  bleKeyboard.write(KEY_RETURN);
+  delay(20);
+
+  int count = 12;
+  for (int i = 0; i < count; i++) 
+    {
+    bleKeyboard.write(KEY_MEDIA_VOLUME_UP);
+    Serial.print("Media Up ");
+    delay(50);
+
+  }
+
+  bleKeyboard.write(' '); //spacebar apparently (to play the video)
+
+  delay(10000); // wait for the video to play a while
+
+  bleKeyboard.press(KEY_LEFT_CTRL);
+  bleKeyboard.press('t');
+  delay(50);
+  bleKeyboard.releaseAll();
+  typeSlow("You just got rick rolled!!!!");
+
+}
